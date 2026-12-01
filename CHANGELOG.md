@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `ppc` and `ppc32` (setarch) on ppc64le, with their man pages.
+
 ### Fixed
 
 - `mount` looks for the helpers other packages install (`mount.nfs`,

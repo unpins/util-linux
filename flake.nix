@@ -159,6 +159,9 @@
               "uname26"
               { name = "i386"; supportedTarget = p: p.isx86; }
               { name = "x86_64"; supportedTarget = p: p.isx86_64; }
+              # Upstream's ppc rows; `ppc64` has none on little-endian.
+              { name = "ppc"; supportedTarget = p: p.isPower; }
+              { name = "ppc32"; supportedTarget = p: p.isPower; }
             ];
           }
           { name = "setpgid"; }
@@ -210,11 +213,11 @@
           # programs, not the dev libraries -- 14 pages for something the binary
           # cannot run. The old fold installed no man3 at all; the engine build
           # takes the whole `man` output, so they came back.
-          # ppc{,32,64}.8 are setarch link pages upstream installs on ppc; the
-          # names aren't announced (no real ppc kernel to test), so drop them.
+          # ppc64.8: upstream installs it on ppc, but setarch has no `ppc64`
+          # row on little-endian, so the name is not announced.
           postInstall = (old.postInstall or "") + ''
             rm -rf "''${man:-$out}/share/man/man3"
-            rm -f "''${man:-$out}"/share/man/man8/ppc{,32,64}.8
+            rm -f "''${man:-$out}"/share/man/man8/ppc64.8
           '';
           nativeBuildInputs = (old.nativeBuildInputs or [ ])
             ++ [ pkgs.buildPackages.asciidoctor ];
